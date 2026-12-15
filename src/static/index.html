@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Secret Note</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Secret Note</h1>
+
+    <form id="write" hidden>
+      <label for="text">Your note</label>
+      <textarea id="text" rows="8" maxlength="2000" required></textarea>
+      <label for="lifetime">Delete if not read within</label>
+      <select id="lifetime">
+        <option value="1h">1 hour</option>
+        <option value="1d" selected>1 day</option>
+        <option value="7d">7 days</option>
+      </select>
+      <button>Create link</button>
+    </form>
+
+    <section id="share" hidden>
+      <label for="link">Send this link. It works once.</label>
+      <input id="link" readonly>
+      <button id="copy" type="button">Copy link</button>
+      <a href="/">Write another note</a>
+    </section>
+
+    <section id="read" hidden>
+      <p>Someone sent you a note. It is deleted as soon as you open it.</p>
+      <button id="open" type="button">Open note</button>
+    </section>
+
+    <section id="opened" hidden>
+      <p>This note has been deleted. Copy it now if you need it.</p>
+      <pre id="note"></pre>
+      <a href="/">Write a note</a>
+    </section>
+
+    <p id="message" role="alert"></p>
+  </main>
+</body>
+</html>
