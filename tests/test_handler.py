@@ -1,6 +1,8 @@
 import base64
 import json
+import re
 import time
+from pathlib import Path
 
 import pytest
 
@@ -99,6 +101,12 @@ def test_pages_are_served(path):
 
     assert response["statusCode"] == 200
     assert response["headers"]["Cache-Control"] == "no-store"
+
+
+def test_terraform_has_the_same_routes():
+    terraform = (Path(local.__file__).parent / "infra" / "main.tf").read_text("utf-8")
+
+    assert set(re.findall(r'"((?:GET|POST) /[^"]*)"', terraform)) == set(handler.ROUTES)
 
 
 def test_local_server_routes():
